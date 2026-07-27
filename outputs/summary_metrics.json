@@ -1,0 +1,112 @@
+{
+  "total_hours": 50400,
+  "dup_timestamps": 0,
+  "missing_actual": 0,
+  "missing_tso": 24,
+  "covid_mar_jun_2020_drop_pct": -6.71,
+  "acf_24": 0.753,
+  "acf_168": 0.904,
+  "adf_p": 0.0,
+  "kpss_p": 0.1,
+  "benchmarks": [
+    {
+      "model": "Baseline 1: 48h-Safe Persistence (lag_48)",
+      "mae_mw": 6759.6,
+      "rmse_mw": 8938.3,
+      "mape_pct": 12.82,
+      "bias_mw": -33.6,
+      "peak_hour_mae_mw": 7881.2
+    },
+    {
+      "model": "Baseline 2: Same Hour Last Week (lag_168)",
+      "mae_mw": 2395.1,
+      "rmse_mw": 4107.5,
+      "mape_pct": 4.59,
+      "bias_mw": 14.2,
+      "peak_hour_mae_mw": 2658.0
+    },
+    {
+      "model": "Baseline 3: 4-Week Same-Weekday Mean",
+      "mae_mw": 2760.7,
+      "rmse_mw": 4318.6,
+      "mape_pct": 5.24,
+      "bias_mw": 50.4,
+      "peak_hour_mae_mw": 2990.9
+    },
+    {
+      "model": "Official TSO Day-Ahead Forecast (ENTSO-E)",
+      "mae_mw": 1562.4,
+      "rmse_mw": 1994.1,
+      "mape_pct": 2.93,
+      "bias_mw": 85.3,
+      "peak_hour_mae_mw": 1705.8
+    },
+    {
+      "model": "Statistical Fourier + ARX Model",
+      "mae_mw": 2030.6,
+      "rmse_mw": 2957.2,
+      "mape_pct": 3.89,
+      "bias_mw": 176.1,
+      "peak_hour_mae_mw": 1972.1
+    },
+    {
+      "model": "LightGBM (Monthly Rolling Retrain)",
+      "mae_mw": 1279.1,
+      "rmse_mw": 1737.2,
+      "mape_pct": 2.44,
+      "bias_mw": 141.6,
+      "peak_hour_mae_mw": 1319.9
+    },
+    {
+      "model": "Ensemble Blend (50% Stat + 50% LightGBM)",
+      "mae_mw": 1492.3,
+      "rmse_mw": 2104.9,
+      "mape_pct": 2.83,
+      "bias_mw": 158.8,
+      "peak_hour_mae_mw": 1519.4
+    }
+  ],
+  "temp_noise_sensitivity": {
+    "clean_mae_mw": 1279.1,
+    "noise_1.5C_mae_mw": 1291.8,
+    "noise_3.0C_mae_mw": 1335.0
+  },
+  "intervals": {
+    "coverage_80_pct": 68.23,
+    "pinball_10": 378.7,
+    "pinball_50": 648.1,
+    "pinball_90": 302.9
+  },
+  "diebold_mariano_lgb_vs_tso": {
+    "dm_stat": -5.968,
+    "p_value": 0.0,
+    "mean_loss_diff_mw": -283.33
+  },
+  "asymmetric_cost": [
+    {
+      "model": "Naive 4-Week Same-Weekday Mean",
+      "total_asymmetric_cost_eur_m": 1084.63
+    },
+    {
+      "model": "Official TSO Forecast (ENTSO-E)",
+      "total_asymmetric_cost_eur_m": 606.35
+    },
+    {
+      "model": "LightGBM (Monthly Rolling)",
+      "total_asymmetric_cost_eur_m": 486.95
+    },
+    {
+      "model": "Ensemble Blend (Stat + LGBM)",
+      "total_asymmetric_cost_eur_m": 568.95
+    }
+  ],
+  "capacity_72gw_exceed_hours": {
+    "actual": 185,
+    "q90_flagged": 440
+  },
+  "stress_test_2020": {
+    "covid_mar_jun_mae": 1569.0,
+    "covid_bias_mw": 513.0,
+    "other_months_mae": 1134.1
+  }
+}

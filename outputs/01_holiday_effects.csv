@@ -1,0 +1,5 @@
+day_type,mean_load_mw,pct_of_normal_weekday,delta_pct
+Christmas (Dec 25-26),44233.7,74.8,-25.2
+New Year's Day (Jan 1),43960.9,74.3,-25.7
+Other Public Holidays,44318.1,75.0,-25.0
+Bridge Days (Brückentage),50520.2,85.4,-14.6

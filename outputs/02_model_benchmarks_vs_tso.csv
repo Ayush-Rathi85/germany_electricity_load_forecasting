@@ -1,0 +1,8 @@
+model,mae_mw,rmse_mw,mape_pct,bias_mw,peak_hour_mae_mw
+Baseline 1: 48h-Safe Persistence (lag_48),6759.6,8938.3,12.82,-33.6,7881.2
+Baseline 2: Same Hour Last Week (lag_168),2395.1,4107.5,4.59,14.2,2658.0
+Baseline 3: 4-Week Same-Weekday Mean,2760.7,4318.6,5.24,50.4,2990.9
+Official TSO Day-Ahead Forecast (ENTSO-E),1562.4,1994.1,2.93,85.3,1705.8
+Statistical Fourier + ARX Model,2030.6,2957.2,3.89,176.1,1972.1
+LightGBM (Monthly Rolling Retrain),1279.1,1737.2,2.44,141.6,1319.9
+Ensemble Blend (50% Stat + 50% LightGBM),1492.3,2104.9,2.83,158.8,1519.4

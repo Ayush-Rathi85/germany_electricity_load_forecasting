@@ -1,0 +1,5 @@
+model,total_asymmetric_cost_eur_m
+Naive 4-Week Same-Weekday Mean,1084.63
+Official TSO Forecast (ENTSO-E),606.35
+LightGBM (Monthly Rolling),486.95
+Ensemble Blend (Stat + LGBM),568.95
